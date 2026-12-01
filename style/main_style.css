@@ -1,0 +1,82 @@
+*{
+    
+}
+
+
+body{
+    background-image: url("../img/ikony/background_print.png");
+}
+
+.statusZamownienia{
+    text-align: center;
+    background-color: white;
+    margin: 32px;
+    border: #b90f16 1px solid;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.btn{
+    background-color: #b90f16;
+    color: white;
+    border-radius: 10px;
+}
+
+.btn:disabled{
+    background-color: #aa595b;
+    color: white;
+    border-radius: 10px;
+}
+
+.card{
+    border-radius: 50px;
+}
+
+.card-body{
+    text-align: center;
+}
+
+
+
+.kwotaZaPizze{
+    border: #b90f16 1px solid;
+    height: 40px;
+    width: 100px;
+    border-radius: 10px;
+    padding: 6px;
+    text-align: center;
+    margin: 0px;
+}
+
+.checkbox-group{
+    text-align: start;
+    margin-left: 10%;
+}
+
+input{
+    border: #b90f16 1px solid;
+    border-radius: 7px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    background-color: white;
+    color: black;
+}
+
+.ulica{
+    width: 99%;
+}
+
+.form-check .form-check-input:checked{
+    background-color: #c0392b;
+    border-color: #c0392b;
+}
+
+.list-group-item.active{
+    background-color: #b90f16;
+    border-color: #b90f16;
+}
+
+
+footer a{
+    color: black;
+}
