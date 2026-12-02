@@ -10,7 +10,14 @@
     <title>Pizzeria Bella</title>
     <script>
        $(function(){
+        let iloscText = $("#iloscText")
+        let ilosc = parseInt($("#ilosc").text())
         
+
+            $(".dodajDoZamownienia").click(function(){
+                ilosc++;
+                iloscText.text("Wybrana Ilość Pizzy: "+ilosc)
+            })
 
        })
     </script>
@@ -41,7 +48,7 @@
 
         <div class="row statusZamownienia">
             <div class="col">
-                <h2>Wybrana Ilość Pizzy: 1</h2>
+                <h2 id="iloscText">Wybrana Ilość Pizzy: <span id="ilosc">1</span></h2>
             </div>
             <div class="col">
                 <button type="submit" class="btn konfiguratorBtn">Przejdź Do Zamównienia</button>
@@ -60,7 +67,7 @@
                                 <h5 class="card-title">Capricciosa</h5>
                                 <p class="card-text">Szynka, Ser, Pieczarki, Oliwki Czarne</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <a href="podstrony/konfigurator_formularz_zamowienia.html" class="btn">Wybierz</a>
+                                <button class="btn dodajDoZamownienia">Wybierz</button>
                             </div>
                         </div>
                     </div>
