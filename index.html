@@ -12,6 +12,7 @@
        $(function(){
         let iloscText = $("#iloscText")
         let ilosc = parseInt($("#ilosc").text())
+        let wybraneRodzaje = []
         
             $(".dodajDoZamownienia").click(function(){
                 ilosc++;
@@ -26,12 +27,9 @@
                     $(".dodajDoZamownienia").prop("disabled", true)
                     alert("Ilość pizzy w twoim zamówieniu nie może przekroczyć 10 sztuk.")
                 }
-                let wybraneRodzaje = []
+                
                 let rodzaj = $(this).val()
-
-                for(i=0; i<10; i++){
-                    wybraneRodzaje[i] = rodzaj;
-                }
+                wybraneRodzaje.push(rodzaj)
 
                 console.log(wybraneRodzaje)
 
@@ -73,7 +71,7 @@
                 <h2 id="iloscText">Wybrana Ilość Pizzy: <span id="ilosc">0</span></h2>
             </div>
             <div class="col">
-                <button type="submit" class="btn konfiguratorBtn" href="podstrony/konfigurator_formularz_zamowienia.html">Przejdź Do Zamównienia</button>
+                <a class="btn konfiguratorBtn" href="podstrony/konfigurator_formularz_zamowienia.html">Przejdź Do Zamówienia</a>
             </div>
         </div>
 
@@ -113,7 +111,7 @@
                                 <h5 class="card-title">Fiesta <span class="badge bg-secondary">Nowość!</span></h5>
                                 <p class="card-text">Szynka, Ser, Cebula Czerowna, Papryka, Kukurydza</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="fiesta">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -125,7 +123,7 @@
                                 <h5 class="card-title">Hawajska</h5>
                                 <p class="card-text">Szynka, ser, Ananas</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="hawajska">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -137,7 +135,7 @@
                                 <h5 class="card-title">Margherita</h5>
                                 <p class="card-text">Ser</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="margherita">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -149,7 +147,7 @@
                                 <h5 class="card-title">Prosciutto</h5>
                                 <p class="card-text">Szynka, Ser</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="prosciutto">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -161,7 +159,7 @@
                                 <h5 class="card-title">Rucola</h5>
                                 <p class="card-text">Salami, Ser, Rukola</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="rucola">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -173,7 +171,7 @@
                                 <h5 class="card-title">Wegetariańska</h5>
                                 <p class="card-text">Ser, Pomidor, Rukola, Papryka, Kukurydza</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="wegetarianska">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -185,7 +183,7 @@
                                 <h5 class="card-title">Stwórz Własną</h5>
                                 <p class="card-text">Dodaj na co masz ochotę!</p>
                                 <p class="card-text small">Wybierz Składniki Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>"
+                                <button class="btn dodajDoZamownienia" value="custom">Wybierz</button>"
                             </div>
                         </div>
                     </div>
