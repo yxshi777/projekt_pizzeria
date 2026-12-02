@@ -23,7 +23,6 @@
                 }
 
                 if(ilosc>=10){
-                    ilosc--;
                     $(".dodajDoZamownienia").prop("disabled", true)
                     alert("Ilość pizzy w twoim zamówieniu nie może przekroczyć 10 sztuk.")
                 }
@@ -31,9 +30,8 @@
                 let rodzaj = $(this).val()
                 wybraneRodzaje.push(rodzaj)
 
-                console.log(wybraneRodzaje)
+                localStorage.setItem("wybraneRodzaje", JSON.stringify(wybraneRodzaje))
 
-        
             })
         
 
