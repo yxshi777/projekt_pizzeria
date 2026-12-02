@@ -17,6 +17,10 @@
                 ilosc++;
                 iloscText.text("Wybrana Ilość Pizzy: "+ilosc)
 
+                if(ilosc>0){
+                    $(".koszyk").prop("hidden", false)
+                }
+
                 if(ilosc>=10){
                     ilosc--;
                     $(".dodajDoZamownienia").prop("disabled", true)
@@ -64,12 +68,12 @@
                 </nav>
         </header>
 
-        <div class="row statusZamownienia">
+        <div class="row koszyk" hidden>
             <div class="col">
-                <h2 id="iloscText">Wybrana Ilość Pizzy: <span id="ilosc">1</span></h2>
+                <h2 id="iloscText">Wybrana Ilość Pizzy: <span id="ilosc">0</span></h2>
             </div>
             <div class="col">
-                <button type="submit" class="btn konfiguratorBtn">Przejdź Do Zamównienia</button>
+                <button type="submit" class="btn konfiguratorBtn" href="podstrony/konfigurator_formularz_zamowienia.html">Przejdź Do Zamównienia</button>
             </div>
         </div>
 
