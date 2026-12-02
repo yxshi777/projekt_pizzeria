@@ -13,11 +13,29 @@
         let iloscText = $("#iloscText")
         let ilosc = parseInt($("#ilosc").text())
         
-
             $(".dodajDoZamownienia").click(function(){
                 ilosc++;
                 iloscText.text("Wybrana Ilość Pizzy: "+ilosc)
+
+                if(ilosc>=10){
+                    ilosc--;
+                    $(".dodajDoZamownienia").prop("disabled", true)
+                    alert("Ilość pizzy w twoim zamówieniu nie może przekroczyć 10 sztuk.")
+                }
+                let wybraneRodzaje = []
+                let rodzaj = $(this).val()
+
+                for(i=0; i<10; i++){
+                    wybraneRodzaje[i] = rodzaj;
+                }
+
+                console.log(wybraneRodzaje)
+
+        
             })
+        
+
+            
 
        })
     </script>
@@ -67,7 +85,7 @@
                                 <h5 class="card-title">Capricciosa</h5>
                                 <p class="card-text">Szynka, Ser, Pieczarki, Oliwki Czarne</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="capricciosa">Wybierz</button>
                             </div>
                         </div>
                     </div>
@@ -79,7 +97,7 @@
                                 <h5 class="card-title">Diavola</h5>
                                 <p class="card-text">Salami, Ser, Papryka</p>
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
-                                <button class="btn dodajDoZamownienia">Wybierz</button>
+                                <button class="btn dodajDoZamownienia" value="diavola">Wybierz</button>
                             </div>
                         </div>
                     </div>
