@@ -47,3 +47,15 @@ let prosciutto = new Pizza("prosciutto", true, true,  false, true, false, false,
 let rucola = new Pizza("rucola", true, false, true,  true, false, false, true,  false, false, false, false, false, false, false, true, false)
 let wegetarianska = new Pizza("wegetarianska", true, false, false, true, true,  false, true,  false, false, true,  false, false, false, true,  true, false)
 let custom = new Pizza("custom", true, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false)
+
+let przypisanePizze = {
+    "capricciosa": capricciosa,
+    "diavola": diavola,
+    "fiesta": fiesta,
+    "hawajska": hawajska,
+    "margherita": margherita,
+    "prosciutto": prosciutto,
+    "rucola": rucola,
+    "wegetarianska": wegetarianska,
+    "custom": custom
+}
