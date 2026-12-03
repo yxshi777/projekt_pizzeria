@@ -15,6 +15,7 @@
             let aktualnaPizza = 0
 
             let zamowionePizze = []
+            let cenyWybranychPizzy = []
 
             for(let i = 0; i < wybraneRodzaje.length; i++){
                 let wzor = przypisanePizze[wybraneRodzaje[i]]
@@ -22,6 +23,12 @@
                 zamowionePizze.push(kopiaPizzy)
             }
 
+            for(let i = 0; i < zamowionePizze.length; i++){
+                aktualnaPizza = i
+                wyswietlPizze()
+            }
+
+            aktualnaPizza = 0
             wyswietlPizze()
 
             function wyswietlPizze(){
@@ -67,13 +74,14 @@
                 $(".form-check-input:checked").each(function(){
                     cena += parseInt($(this).val())
                 })
+                cenyWybranychPizzy[aktualnaPizza] = cena
 
-                for(let i=0; i<zamowionePizze.length; i++){
-                    sumaCen += cena
+                for(let i=0; i<cenyWybranychPizzy.length; i++){
+                    sumaCen += cenyWybranychPizzy[i]
                 }
 
-                $(".cenaZaWyswietlana").text(cena+"PLN")
-                $(".cenaKoncowa").text(sumaCen+"PLN")
+                $(".cenaZaWyswietlana").text(cena+" PLN")
+                $(".cenaKoncowa").text(sumaCen+" PLN")
             }
 
             $(".nastepna").click(function(){
