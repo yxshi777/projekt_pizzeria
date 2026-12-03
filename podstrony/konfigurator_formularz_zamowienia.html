@@ -49,6 +49,17 @@
                 }
 
                 pokazWarstwy()
+                wyswietlCene()
+            }
+
+            function wyswietlCene(){
+                let cena = 15 //Podstawowa wartość to 15, ponieważ tyle kosztuje samo ciasto
+
+                $(".form-check-input:checked").each(function(){
+                    cena += parseInt($(this).val())
+                })
+
+                $(".cenaZaWyswietlana").text(cena+"PLN")
             }
 
             $(".nastepna").click(function(){
@@ -80,6 +91,7 @@
 
             $(".form-check-input").change(function(){
                 pokazWarstwy()
+                wyswietlCene()
             })
         })
     </script>
@@ -138,7 +150,7 @@
                                 <h4 class="aktualnaPizzaText card-text"></h4>
                                 <div class="row">
                                     <div class="col-4"><button class="btn poprzednia">Poprzednia</button></div>
-                                    <div class="col-4" style="text-align: center;"><p class="kwotaZaPizze mx-auto">0 PLN</p></div>
+                                    <div class="col-4" style="text-align: center;"><p class="cenaZaWyswietlana mx-auto">0 PLN</p></div>
                                     <div class="col-4"><button class="btn nastepna">Następna</button></div>
                                 </div>
                             </div>
