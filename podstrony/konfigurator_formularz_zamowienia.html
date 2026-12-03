@@ -15,6 +15,7 @@
             let aktualnaPizza = 0
 
             wyswietlPizze()
+            pokazWarstwy()
 
             function wyswietlPizze(){
                 let pizza = przypisanePizze[wybraneRodzaje[aktualnaPizza]]
@@ -58,6 +59,23 @@
                 aktualnaPizza--
                 wyswietlPizze()
             })
+
+            function pokazWarstwy(){
+                $("#warstwaSosPomidorowy").toggle($("#sosPomidorowy").is(":checked"))
+                $("#warstwaSzynka").toggle($("#szynka").is(":checked"))
+                $("#warstwaSalami").toggle($("#salami").is(":checked"))
+                $("#warstwaSer").toggle($("#ser").is(":checked"))
+                $("#warstwaPomidory").toggle($("#pomidory").is(":checked"))
+                $("#warstwaPieczarki").toggle($("#pieczarki").is(":checked"))
+                $("#warstwaRukola").toggle($("#rukola").is(":checked"))
+                $("#warstwaCebulkaBiala").toggle($("#cebulkaBiala").is(":checked"))
+                $("#warstwaCebulkaCzerwona").toggle($("#cebulkaCzerwona").is(":checked"))
+                $("#warstwaPapryka").toggle($("#papryka").is(":checked"))
+                $("#warstwaAnanas").toggle($("#ananas").is(":checked"))
+                $("#warstwaOliwkiCzarne").toggle($("#oliwkiCzarne").is(":checked"))
+                $("#warstwaOliwkiZielone").toggle($("#oliwkiZielone").is(":checked"))
+                $("#warstwaKukurydza").toggle($("#kukurydza").is(":checked"))
+            }
         })
     </script>
     
@@ -96,19 +114,19 @@
                             <h2 class="card-title">Podgląd:</h2>
                             <div class="podgladPizzy card-img-top overflow-hidden">
                                 <img src="../img/elementy pizzy/ciasto.png" class="card-img-top">
-                                <img src="../img/elementy pizzy/sosPomidorowy.png" id="warstwaSosPomidorowy" class="warstwa">
+                                <img src="../img/elementy pizzy/sos_pomidorowy.png" id="warstwaSosPomidorowy" class="warstwa">
                                 <img src="../img/elementy pizzy/szynka.png" id="warstwaSzynka" class="warstwa">
                                 <img src="../img/elementy pizzy/salami.png" id="warstwaSalami" class="warstwa">
                                 <img src="../img/elementy pizzy/ser.png" id="warstwaSer" class="warstwa">
                                 <img src="../img/elementy pizzy/pomidory.png" id="warstwaPomidory" class="warstwa">
                                 <img src="../img/elementy pizzy/pieczarki.png" id="warstwaPieczarki" class="warstwa">
                                 <img src="../img/elementy pizzy/rukola.png" id="warstwaRukola" class="warstwa">
-                                <img src="../img/elementy pizzy/cebulkaBiala.png" id="warstwaCebulkaBiala" class="warstwa">
-                                <img src="../img/elementy pizzy/cebulkaCzerwona.png" id="warstwaCebulkaCzerwona" class="warstwa">
+                                <img src="../img/elementy pizzy/cebulka_biala.png" id="warstwaCebulkaBiala" class="warstwa">
+                                <img src="../img/elementy pizzy/cebulka_czerwona.png" id="warstwaCebulkaCzerwona" class="warstwa">
                                 <img src="../img/elementy pizzy/papryka.png" id="warstwaPapryka" class="warstwa">
                                 <img src="../img/elementy pizzy/ananas.png" id="warstwaAnanas" class="warstwa">
-                                <img src="../img/elementy pizzy/oliwkiCzarne.png" id="warstwaOliwkiCzarne" class="warstwa">
-                                <img src="../img/elementy pizzy/oliwkiZielone.png" id="warstwaOliwkiZielone" class="warstwa">
+                                <img src="../img/elementy pizzy/oliwki_czarne.png" id="warstwaOliwkiCzarne" class="warstwa">
+                                <img src="../img/elementy pizzy/oliwki_zielone.png" id="warstwaOliwkiZielone" class="warstwa">
                                 <img src="../img/elementy pizzy/kukurydza.png" id="warstwaKukurydza" class="warstwa">
                             </div>
                             <div class="card-body" style="align-items: center;">
