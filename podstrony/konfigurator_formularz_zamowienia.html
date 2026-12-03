@@ -14,10 +14,18 @@
             let wybraneRodzaje = JSON.parse(localStorage.getItem("wybraneRodzaje"))
             let aktualnaPizza = 0
 
+            let zamowionePizze = []
+
+            for(let i = 0; i < wybraneRodzaje.length; i++){
+                let wzor = przypisanePizze[wybraneRodzaje[i]]
+                let kopiaPizzy = new Pizza(wzor.nazwa, wzor.sosPomidorowy, wzor.szynka, wzor.salami, wzor.ser, wzor.pomidory, wzor.pieczarki, wzor.rukola, wzor.cebulkaBiala, wzor.cebulkaCzerwona, wzor.papryka, wzor.ananas, wzor.oliwkiCzarne, wzor.oliwkiZielone, wzor.kukurydza, wzor.oregano, wzor.sosy)
+                zamowionePizze.push(kopiaPizzy)
+            }
+
             wyswietlPizze()
 
             function wyswietlPizze(){
-                let pizza = przypisanePizze[wybraneRodzaje[aktualnaPizza]]
+                let pizza = zamowionePizze[aktualnaPizza]
                 $(".aktualnaPizzaText").text(pizza.nazwa)
                 $("#sosPomidorowy").prop("checked", pizza.sosPomidorowy)
                 $("#szynka").prop("checked", pizza.szynka)
@@ -90,11 +98,15 @@
             }
 
             $(".zatwierdzWyborSkladnikow").click(function(){
-                alert("UWAGA tej akcji nie można cofnąć! Czy na pewno chce zatwierdzić wybrane składniki?")
-                $(".form-check-input").prop("disabled", true)
+                if(confirm("UWAGA! Tej akcji nie można cofnąć. Czy na pewno chcesz zatwierdzić wybrane składniki do WSZYSTKICH WYBRANYCH PIZZY?")){
+                    $(".form-check-input").prop("disabled", true)
+                }
             })
 
             $(".form-check-input").change(function(){
+                let skladnik = $(this).attr("id")
+                zamowionePizze[aktualnaPizza][skladnik] = $(this).is(":checked")
+
                 pokazWarstwy()
                 wyswietlCene()
             })
