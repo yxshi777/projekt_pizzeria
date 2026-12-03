@@ -94,6 +94,11 @@
                 wyswietlPizze()
             })
 
+            $(".list-group-item").click(function(){
+                $(".list-group-item").removeClass("active")
+                $(this).addClass("active")
+            })
+
             function pokazWarstwy(){
                 $("#warstwaSosPomidorowy").toggle($("#sosPomidorowy").is(":checked"))
                 $("#warstwaSzynka").toggle($("#szynka").is(":checked"))
@@ -161,6 +166,20 @@
                         }
                     }  
                 }
+            })
+
+            $(".zamowBtn").click(function(){
+                let wybranaPlatnosc = $(".list-group-item.active").text().trim()
+                let sumaCen = parseInt($(".cenaKoncowa").text())
+
+                let zamowienie = {
+                    pizze: zamowionePizze,
+                    ceny: cenyWybranychPizzy,
+                    suma: sumaCen,
+                    platnosc: wybranaPlatnosc
+                }
+
+                localStorage.setItem("zamowienie", JSON.stringify(zamowienie))
             })
         })
     </script>
@@ -342,15 +361,13 @@
                             <div class="card-body">
                                 <h2 class="card-title">Płatność:</h2>
                                 <p class="card-text small">Płatność możliwa tylko przy odbiorze.</p>
-                                <div class="col-4" style="text-align: center;">
-                                    <p class="cenaKoncowa mx-auto">0 PLN</p>
-                                </div>
+                                <p class="cenaKoncowa mx-auto">0 PLN</p>
                                     <ul class="list-group my-4">
                                         <li class="list-group-item active"><img height="20px" src="../img/ikony/card.png"> Płatność Kartą</li>
                                         <li class="list-group-item"><img height="20px" src="../img/ikony/blik_logo.png"> Płatność Blikiem</li>
                                         <li class="list-group-item"><img height="20px" src="../img/ikony/cash.png"> Płatność Gotówką</li>
                                     </ul>
-                                <a href="#" class="btn">Zamów</a>
+                                <a href="#" class="btn zamowBtn">Zamów</a>
                             </div>
                         </div>
                     </div>
