@@ -15,7 +15,6 @@
             let aktualnaPizza = 0
 
             wyswietlPizze()
-            pokazWarstwy()
 
             function wyswietlPizze(){
                 let pizza = przypisanePizze[wybraneRodzaje[aktualnaPizza]]
@@ -48,6 +47,8 @@
                 }else{
                     $(".nastepna").prop("disabled", false)
                 }
+
+                pokazWarstwy()
             }
 
             $(".nastepna").click(function(){
@@ -76,6 +77,10 @@
                 $("#warstwaOliwkiZielone").toggle($("#oliwkiZielone").is(":checked"))
                 $("#warstwaKukurydza").toggle($("#kukurydza").is(":checked"))
             }
+
+            $(".form-check-input").change(function(){
+                pokazWarstwy()
+            })
         })
     </script>
     
