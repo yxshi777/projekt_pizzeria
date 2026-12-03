@@ -23,7 +23,7 @@ body{
 }
 
 .btn:disabled{
-    background-color: #aa595b;
+    background-color: #ca5c58;
     color: white;
     border-radius: 10px;
 }

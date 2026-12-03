@@ -10,7 +10,7 @@
     <title>Pizzeria Bella</title>
     <script src="../js/pizza.js"></script>
     <script>
-       $(function(){
+        $(function(){
             let wybraneRodzaje = JSON.parse(localStorage.getItem("wybraneRodzaje"))
             let aktualnaPizza = 0
 
@@ -34,29 +34,29 @@
                 $("#kukurydza").prop("checked", pizza.kukurydza)
                 $("#oregano").prop("checked", pizza.oregano)
                 $("#sosy").prop("checked", pizza.sosy)
-            }
 
-            $(".nastepna").click(function(){
-                if(aktualnaPizza == wybraneRodzaje.length){
-                    $(".nastepna").prop("disabled", true)
-                }else{
-                    $(".nastepna").prop("disabled", false)
-                }
-                aktualnaPizza++
-                wyswietlPizze()
-            })
-
-            $(".poprzednia").click(function(){
                 if(aktualnaPizza == 0){
                     $(".poprzednia").prop("disabled", true)
                 }else{
                     $(".poprzednia").prop("disabled", false)
                 }
 
-                aktualnaPizza--
+                if(aktualnaPizza == wybraneRodzaje.length-1){
+                    $(".nastepna").prop("disabled", true)
+                }else{
+                    $(".nastepna").prop("disabled", false)
+                }
+            }
+
+            $(".nastepna").click(function(){
+                aktualnaPizza++
                 wyswietlPizze()
             })
 
+            $(".poprzednia").click(function(){
+                aktualnaPizza--
+                wyswietlPizze()
+            })
         })
     </script>
     
