@@ -10,10 +10,22 @@
     <title>Pizzeria Bella</title>
     <script src="../js/pizza.js"></script>
     <script>
-        $(function(){
-            
-        })
-    </script>
+    $(function(){
+        let zamowienie = JSON.parse(localStorage.getItem("zamowienie"))
+        let daneKlienta = JSON.parse(localStorage.getItem("daneKlienta"))
+
+        for(let i = 0; i < zamowienie.pizze.length; i++){
+            $(".paragonLista").append("<li><span>" + zamowienie.pizze[i].nazwa + "</span><span>" + zamowienie.ceny[i] + " PLN</span></li>")
+        }
+
+        $(".paragonSuma").text(zamowienie.suma + " PLN")
+
+        $(".klientInfo").text("Zamawiający: " + daneKlienta.imie + " " + daneKlienta.nazwisko)
+        $(".dostawaInfo").text("Adres: " + daneKlienta.ulica + " " + daneKlienta.nrLokalu + ", " + daneKlienta.kodPocztowy + " " + daneKlienta.miasto)
+        $(".telefonInfo").text("Telefon: " + daneKlienta.telefon)
+        $(".platnoscInfo").text("Forma Płatności: " + zamowienie.platnosc)
+    })
+</script>
     
 </head>
 <body>
