@@ -110,6 +110,18 @@
                 pokazWarstwy()
                 wyswietlCene()
             })
+
+            function obslugaFormularza(){
+                let imie = $("#imie").val()
+                let nazwisko = $("#nazwisko").val()
+                let telefon = $("#telefon").val()
+                let ulica = $("#ulica").val()
+                let nrLokalu = $("#nrLokalu").val()
+                let kodPocztowy = $("kodPocztowy").val()
+                let miasto = $("#miasto").val()
+
+                localStorage.setItem("imie", JSON.stringify(imie))
+            }
         })
     </script>
     
