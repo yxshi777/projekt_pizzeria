@@ -12,8 +12,39 @@
     <script>
        $(function(){
             let wybraneRodzaje = JSON.parse(localStorage.getItem("wybraneRodzaje"))
-            let pizza = przypisanePizze[wybraneRodzaje[0]]
-            $("#szynka").prop("checked", pizza.szynka)
+            let aktualnaPizza = 0
+
+            wyswietlPizze()
+
+            function wyswietlPizze(){
+                let pizza = przypisanePizze[wybraneRodzaje[aktualnaPizza]]
+                $("#sosPomidorowy").prop("checked", pizza.sosPomidorowy)
+                $("#szynka").prop("checked", pizza.szynka)
+                $("#salami").prop("checked", pizza.salami)
+                $("#ser").prop("checked", pizza.ser)
+                $("#pomidory").prop("checked", pizza.pomidory)
+                $("#pieczarki").prop("checked", pizza.pieczarki)
+                $("#rukola").prop("checked", pizza.rukola)
+                $("#cebulkaBiala").prop("checked", pizza.cebulkaBiala)
+                $("#cebulkaCzerwona").prop("checked", pizza.cebulkaCzerwona)
+                $("#papryka").prop("checked", pizza.papryka)
+                $("#ananas").prop("checked", pizza.ananas)
+                $("#oliwkiCzarne").prop("checked", pizza.oliwkiCzarne)
+                $("#oliwkiZielone").prop("checked", pizza.oliwkiZielone)
+                $("#kukurydza").prop("checked", pizza.kukurydza)
+                $("#oregano").prop("checked", pizza.oregano)
+                $("#sosy").prop("checked", pizza.sosy)
+            }
+
+            $(".nastepna").click(function(){
+                aktualnaPizza++
+                wyswietlPizze()
+            })
+
+            $(".poprzednia").click(function(){
+                aktualnaPizza--
+                wyswietlPizze()
+            })
 
         })
     </script>
