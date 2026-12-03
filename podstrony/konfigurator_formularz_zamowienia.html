@@ -147,17 +147,17 @@
                     if(telefon.length<8 || telefon.length>10){
                         alert("Numer telefonu musi mieć długość od 8 do 10 znaków.")
                     }else{
-                        if(kodPocztowy.length<5 || kodPocztowy.length>6){
-                            alert("Kod pocztowy musi mieć długość od 5 do 6 znaków.")
-                        }else{
-                            let daneKlienta = {
-                            imie: imie,
-                            nazwisko: nazwisko,
-                            telefon: telefon,
-                            ulica: ulica,
-                            nrLokalu: nrLokalu,
-                            kodPocztowy: kodPocztowy,
-                            miasto: miasto
+                        if(kodPocztowy.length != 5){
+                                alert("Kod pocztowy musi mieć 5 cyfr (bez myślnika).")
+                            }else{
+                                let daneKlienta = {
+                                imie: imie,
+                                nazwisko: nazwisko,
+                                telefon: telefon,
+                                ulica: ulica,
+                                nrLokalu: nrLokalu,
+                                kodPocztowy: kodPocztowy,
+                                miasto: miasto
                             }
 
                             localStorage.setItem("daneKlienta", JSON.stringify(daneKlienta))
@@ -168,7 +168,13 @@
                 }
             })
 
-            $(".zamowBtn").click(function(){
+            $(".zamowBtn").click(function(event){
+                if(!$(".zatwierdzWyborSkladnikow").prop("disabled") || !$(".zatwierdzForm").prop("disabled")){
+                    event.preventDefault()
+                    alert("Najpierw zatwierdź składniki i dane do zamówienia.")
+                    return
+                }
+
                 let wybranaPlatnosc = $(".list-group-item.active").text().trim()
                 let sumaCen = parseInt($(".cenaKoncowa").text())
 
@@ -348,7 +354,7 @@
                                     <input type="number" class="telefon" id="telefon" placeholder="Numer Telefonu">
                                     <input type="text" class="ulica" id="ulica" placeholder="Adres Ulicy">
                                     <input type="text" class="nrLokalu" id="nrLokalu" placeholder="Numer Lokalu">
-                                    <input type="number" class="kodPocztowy" id="kodPocztowy" placeholder="Kod Pocztowy">
+                                    <input type="number" class="kodPocztowy" id="kodPocztowy" placeholder="Kod pocztowy">
                                     <input type="text" class="miasto" id="miasto" placeholder="Miasto">
                                 </form>
                                 <button class="btn zatwierdzForm">Zatwierdź</Button>
