@@ -89,6 +89,11 @@
                 $("#warstwaKukurydza").toggle($("#kukurydza").is(":checked"))
             }
 
+            $(".zatwierdzWyborSkladnikow").click(function(){
+                alert("UWAGA tej akcji nie można cofnąć! Czy na pewno chce zatwierdzić wybrane składniki?")
+                $(".form-check-input").prop("disabled", true)
+            })
+
             $(".form-check-input").change(function(){
                 pokazWarstwy()
                 wyswietlCene()
@@ -244,7 +249,7 @@
                                     </div>
 
                                 </div>
-                                <button type="submit" class="btn mt-4">Zatwierdź</button>
+                                <button type="submit" class="zatwierdzWyborSkladnikow btn mt-4">Zatwierdź</button>
                             </div>
                         </div>
                     </div>
