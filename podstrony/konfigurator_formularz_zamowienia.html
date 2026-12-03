@@ -111,17 +111,32 @@
                 wyswietlCene()
             })
 
-            function obslugaFormularza(){
-                let imie = $("#imie").val()
-                let nazwisko = $("#nazwisko").val()
-                let telefon = $("#telefon").val()
-                let ulica = $("#ulica").val()
-                let nrLokalu = $("#nrLokalu").val()
-                let kodPocztowy = $("kodPocztowy").val()
-                let miasto = $("#miasto").val()
+            $(".zatwierdzForm").click(function(){
+                let imie = $("#imie").val().trim()
+                let nazwisko = $("#nazwisko").val().trim()
+                let telefon = $("#telefon").val().trim()
+                let ulica = $("#ulica").val().trim()
+                let nrLokalu = $("#nrLokalu").val().trim()
+                let kodPocztowy = $("#kodPocztowy").val().trim()
+                let miasto = $("#miasto").val().trim()
 
-                localStorage.setItem("imie", JSON.stringify(imie))
-            }
+                if(imie=="" || nazwisko=="" || telefon=="" || ulica=="" || nrLokalu=="" || kodPocztowy=="" || miasto==""){
+                    alert("Uzupełnij dane formularza dostawy.")
+                }else{
+                    let daneKlienta = {
+                    imie: imie,
+                    nazwisko: nazwisko,
+                    telefon: telefon,
+                    ulica: ulica,
+                    nrLokalu: nrLokalu,
+                    kodPocztowy: kodPocztowy,
+                    miasto: miasto
+                    }
+
+                    localStorage.setItem("daneKlienta", JSON.stringify(daneKlienta))
+                }
+                
+            })
         })
     </script>
     
@@ -292,7 +307,7 @@
                                     <input type="number" class="kodPocztowy" id="kodPocztowy" placeholder="Kod Pocztowy">
                                     <input type="text" class="miasto" id="miasto" placeholder="Miasto">
                                 </form>
-                                <a href="#" class="btn">Zatwierdź</a>
+                                <a href="#" class="btn zatwierdzForm">Zatwierdź</a>
                             </div>
                         </div>
                     </div>
