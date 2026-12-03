@@ -8,17 +8,16 @@
     <link rel="stylesheet" href="../style/main_style.css">
     <link rel="icon" href="../img/ikony/favicon.png">
     <title>Pizzeria Bella</title>
+    <script src="../js/pizza.js"></script>
     <script>
        $(function(){
             let wybraneRodzaje = JSON.parse(localStorage.getItem("wybraneRodzaje"))
-            
-            function aktualnaPizza(){
-                
-            }
+            let pizza = przypisanePizze[wybraneRodzaje[0]]
+            $("#szynka").prop("checked", pizza.szynka)
 
         })
     </script>
-    <script src="../js/pizza.js"></script>
+    
 </head>
 <body>
     <div class="container-fluid">
