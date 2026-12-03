@@ -97,6 +97,34 @@ input{
     width: 100%;
 }
 
+.paragon {
+    position: relative;
+}
+
+.paragonLista {
+    position: absolute;
+    top: 17%;
+    left: 8%;
+    right: 8%;
+    list-style: none;
+    padding: 0;
+    font-family: monospace;
+    text-transform: capitalize;
+}
+
+.paragonLista li {
+    display: flex;
+    justify-content: space-between;
+}
+
+.paragonSuma {
+    position: absolute;
+    top: 78.5%;
+    left: 24%;
+    font-family: monospace;
+    font-weight: bold;
+}
+
 
 footer a{
     color: black;
