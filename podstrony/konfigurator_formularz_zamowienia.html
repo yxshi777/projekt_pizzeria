@@ -62,12 +62,18 @@
 
             function wyswietlCene(){
                 let cena = 15 //Podstawowa wartość to 15, ponieważ tyle kosztuje samo ciasto
+                let sumaCen = 0
 
                 $(".form-check-input:checked").each(function(){
                     cena += parseInt($(this).val())
                 })
 
+                for(let i=0; i<zamowionePizze.length; i++){
+                    sumaCen += cena
+                }
+
                 $(".cenaZaWyswietlana").text(cena+"PLN")
+                $(".cenaKoncowa").text(sumaCen+"PLN")
             }
 
             $(".nastepna").click(function(){
@@ -327,12 +333,16 @@
                         <div class="card m-4 p-4">
                             <div class="card-body">
                                 <h2 class="card-title">Płatność:</h2>
+                                <p class="card-text small">Płatność możliwa tylko przy odbiorze.</p>
+                                <div class="col-4" style="text-align: center;">
+                                    <p class="cenaKoncowa mx-auto">0 PLN</p>
+                                </div>
                                     <ul class="list-group my-4">
                                         <li class="list-group-item active"><img height="20px" src="../img/ikony/card.png"> Płatność Kartą</li>
                                         <li class="list-group-item"><img height="20px" src="../img/ikony/blik_logo.png"> Płatność Blikiem</li>
                                         <li class="list-group-item"><img height="20px" src="../img/ikony/cash.png"> Płatność Gotówką</li>
                                     </ul>
-                                <a href="#" class="btn">Zapłać</a>
+                                <a href="#" class="btn">Zamów</a>
                             </div>
                         </div>
                     </div>

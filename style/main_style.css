@@ -38,7 +38,17 @@ body{
 
 
 
-.kwotaZaPizze{
+.cenaZaWyswietlana{
+    border: #b90f16 1px solid;
+    height: 40px;
+    width: 100px;
+    border-radius: 10px;
+    padding: 6px;
+    text-align: center;
+    margin: 0px;
+}
+
+.cenaKoncowa{
     border: #b90f16 1px solid;
     height: 40px;
     width: 100px;
