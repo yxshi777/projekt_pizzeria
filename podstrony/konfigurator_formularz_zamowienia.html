@@ -37,11 +37,22 @@
             }
 
             $(".nastepna").click(function(){
+                if(aktualnaPizza == wybraneRodzaje.length){
+                    $(".nastepna").prop("disabled", true)
+                }else{
+                    $(".nastepna").prop("disabled", false)
+                }
                 aktualnaPizza++
                 wyswietlPizze()
             })
 
             $(".poprzednia").click(function(){
+                if(aktualnaPizza == 0){
+                    $(".poprzednia").prop("disabled", true)
+                }else{
+                    $(".poprzednia").prop("disabled", false)
+                }
+
                 aktualnaPizza--
                 wyswietlPizze()
             })
@@ -86,9 +97,9 @@
                             <div class="card-body" style="align-items: center;">
                                 <p class="card-text small">Możliwość Edycji Składników Później</p>
                                 <div class="row">
-                                    <div class="col-4"><button class="btn">Poprzednia</button></div>
+                                    <div class="col-4"><button class="btn poprzednia">Poprzednia</button></div>
                                     <div class="col-4" style="text-align: center;"><p class="kwotaZaPizze mx-auto">0 PLN</p></div>
-                                    <div class="col-4"><button class="btn">Następna</button></div>
+                                    <div class="col-4"><button class="btn nastepna">Następna</button></div>
                                 </div>
                             </div>
                         </div>
