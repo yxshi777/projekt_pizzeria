@@ -18,6 +18,7 @@
 
             function wyswietlPizze(){
                 let pizza = przypisanePizze[wybraneRodzaje[aktualnaPizza]]
+                $(".aktualnaPizzaText").text(pizza.nazwa)
                 $("#sosPomidorowy").prop("checked", pizza.sosPomidorowy)
                 $("#szynka").prop("checked", pizza.szynka)
                 $("#salami").prop("checked", pizza.salami)
@@ -87,15 +88,31 @@
 
         <main class="row">
 
-            <div class="col-10 offset-1 pb-5">
+            <div class="col-12 col-md-10 offset-md-1 pb-5">
                 <div class="row">
 
-                    <div class="col-5 p-0">
+                    <div class="col-12 col-lg-5 p-0">
                         <div class="card m-4 p-4">
                             <h2 class="card-title">Podgląd:</h2>
-                            <img src="../img/rodzaje pizzy/custom.png" class="card-img-top" alt="capricciosa">
+                            <div class="podgladPizzy card-img-top overflow-hidden">
+                                <img src="../img/elementy pizzy/ciasto.png" class="card-img-top">
+                                <img src="../img/elementy pizzy/sosPomidorowy.png" id="warstwaSosPomidorowy" class="warstwa">
+                                <img src="../img/elementy pizzy/szynka.png" id="warstwaSzynka" class="warstwa">
+                                <img src="../img/elementy pizzy/salami.png" id="warstwaSalami" class="warstwa">
+                                <img src="../img/elementy pizzy/ser.png" id="warstwaSer" class="warstwa">
+                                <img src="../img/elementy pizzy/pomidory.png" id="warstwaPomidory" class="warstwa">
+                                <img src="../img/elementy pizzy/pieczarki.png" id="warstwaPieczarki" class="warstwa">
+                                <img src="../img/elementy pizzy/rukola.png" id="warstwaRukola" class="warstwa">
+                                <img src="../img/elementy pizzy/cebulkaBiala.png" id="warstwaCebulkaBiala" class="warstwa">
+                                <img src="../img/elementy pizzy/cebulkaCzerwona.png" id="warstwaCebulkaCzerwona" class="warstwa">
+                                <img src="../img/elementy pizzy/papryka.png" id="warstwaPapryka" class="warstwa">
+                                <img src="../img/elementy pizzy/ananas.png" id="warstwaAnanas" class="warstwa">
+                                <img src="../img/elementy pizzy/oliwkiCzarne.png" id="warstwaOliwkiCzarne" class="warstwa">
+                                <img src="../img/elementy pizzy/oliwkiZielone.png" id="warstwaOliwkiZielone" class="warstwa">
+                                <img src="../img/elementy pizzy/kukurydza.png" id="warstwaKukurydza" class="warstwa">
+                            </div>
                             <div class="card-body" style="align-items: center;">
-                                <p class="card-text small">Możliwość Edycji Składników Później</p>
+                                <h4 class="aktualnaPizzaText card-text"></h4>
                                 <div class="row">
                                     <div class="col-4"><button class="btn poprzednia">Poprzednia</button></div>
                                     <div class="col-4" style="text-align: center;"><p class="kwotaZaPizze mx-auto">0 PLN</p></div>
@@ -105,11 +122,11 @@
                         </div>
                     </div>
 
-                    <div class="col-5 p-0">
+                    <div class="col-12 col-lg-5 p-0">
                         <div class="card m-4 p-4">
                             <div class="card-body">
                                 <h2 class="card-title mb-4">Skonfiguruj Pizzę:</h2>
-                                <div class="checkbox-group row row-cols-2">
+                                <div class="checkbox-group row row-cols-1 row-cols-sm-2">
 
                                     <div class="form-check col my-3">
                                         <input class="form-check-input" type="checkbox" value="0" id="sosPomidorowy">
@@ -198,7 +215,7 @@
                     </div>
 
 
-                    <div class="col-5 p-0">
+                    <div class="col-12 col-lg-5 p-0">
                         <div class="card m-4 p-4">
                             <div class="card-body">
                                 <h2 class="card-title">Dane Do Zamówienia:</h2>
@@ -216,7 +233,7 @@
                         </div>
                     </div>
 
-                    <div class="col-5 p-0">
+                    <div class="col-12 col-lg-5 p-0">
                         <div class="card m-4 p-4">
                             <div class="card-body">
                                 <h2 class="card-title">Płatność:</h2>
@@ -235,11 +252,11 @@
         </main>
 
         <footer class="row bg-light py-5 align-items-center text-center">
-            <div class="col fs-3">Pizzeria Bella</div>
-            <div class="col small"><b>Adres:</b> <a href="https://maps.google.com">ul. Ulica Numer, Miasto</a></div>
-            <div class="col small"><b>Telefon:</b> <a href="tel:+48503422055">+48 503 422 055</a></div>
-            <div class="col small"><a href="polityka_prywatnosci.html">Polityka Prywatności</a></div>
-            <div class="col small text-start">
+            <div class="col-12 col-md fs-3">Pizzeria Bella</div>
+            <div class="col-12 col-md small"><b>Adres:</b> <a href="https://maps.google.com">ul. Ulica Numer, Miasto</a></div>
+            <div class="col-12 col-md small"><b>Telefon:</b> <a href="tel:+48000000000">+48 000 000 000</a></div>
+            <div class="col-12 col-md small"><a href="polityka_prywatnosci.html">Polityka Prywatności</a></div>
+            <div class="col-12 col-md small text-md-start">
                 <b>Godziny Otwarcia:</b><br>
                 Pn-Pt: 10:00 - 20:00<br>
                 Sb-Nd: 13:00 - 23:00

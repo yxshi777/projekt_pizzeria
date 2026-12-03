@@ -76,6 +76,17 @@ input{
     border-color: #b90f16;
 }
 
+.podgladPizzy {
+    position: relative;
+}
+
+.warstwa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
 
 footer a{
     color: black;

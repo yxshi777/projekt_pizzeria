@@ -38,15 +38,15 @@ class Pizza{
     }
 }
 
-let capricciosa = new Pizza("capricciosa", true, true,  false, true, false, true,  false, false, false, false, false, true,  false, false, true, false)
-let diavola = new Pizza("diavola", true, false, true,  true, false, false, false, false, false, true,  false, false, false, false, true, false)
-let fiesta = new Pizza("fiesta", true, true,  false, true, false, false, false, false, true,  true,  false, false, false, true,  true, false)
-let hawajska = new Pizza("hawajska", true, true,  false, true, false, false, false, false, false, false, true,  false, false, false, true, false)
-let margherita = new Pizza("margherita", true, false, false, true, false, false, false, false, false, false, false, false, false, false, true, false)
-let prosciutto = new Pizza("prosciutto", true, true,  false, true, false, false, false, false, false, false, false, false, false, false, true, false)
-let rucola = new Pizza("rucola", true, false, true,  true, false, false, true,  false, false, false, false, false, false, false, true, false)
-let wegetarianska = new Pizza("wegetarianska", true, false, false, true, true,  false, true,  false, false, true,  false, false, false, true,  true, false)
-let custom = new Pizza("custom", true, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false)
+let capricciosa = new Pizza("Capricciosa", true, true,  false, true, false, true,  false, false, false, false, false, true,  false, false, true, false)
+let diavola = new Pizza("Diavola", true, false, true,  true, false, false, false, false, false, true,  false, false, false, false, true, false)
+let fiesta = new Pizza("Fiesta", true, true,  false, true, false, false, false, false, true,  true,  false, false, false, true,  true, false)
+let hawajska = new Pizza("Hawajska", true, true,  false, true, false, false, false, false, false, false, true,  false, false, false, true, false)
+let margherita = new Pizza("Margherita", true, false, false, true, false, false, false, false, false, false, false, false, false, false, true, false)
+let prosciutto = new Pizza("Prosciutto", true, true,  false, true, false, false, false, false, false, false, false, false, false, false, true, false)
+let rucola = new Pizza("Rucola", true, false, true,  true, false, false, true,  false, false, false, false, false, false, false, true, false)
+let wegetarianska = new Pizza("Wegetarianska", true, false, false, true, true,  false, true,  false, false, true,  false, false, false, true,  true, false)
+let custom = new Pizza("Custom", true, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false)
 
 let przypisanePizze = {
     "capricciosa": capricciosa,
